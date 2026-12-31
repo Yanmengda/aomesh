@@ -1,54 +1,27 @@
-// 极简 hash 路由 + SEO meta 管理（纯静态部署友好）
-import { SITE } from './data/tools.js'
+import { tools, SITE } from './data/tools.js'
+import { guides } from './data/guides.js'
+import { states } from './data/states.js'
 
-export function getRoute() {
-  const hash = window.location.hash.replace(/^#/, '') || '/'
-  return hash.replace(/\/+$/, '') || '/'
+const info = {
+  privacy: ['Privacy Policy', 'How UToolkit handles calculator inputs, hosting logs, external links, advertising and privacy questions.'],
+  terms: ['Terms of Service', 'Read the conditions for using UToolkit, including limitations of estimates and acceptable use.'],
+  about: ['About UToolkit', 'Learn why UToolkit makes free calculators and generators that run directly in your browser.'],
+  contact: ['Contact Us', 'Report a calculation error, request a tool or send feedback to the UToolkit project.']
 }
 
-export function setMeta(item, kind = 'tool') {
-  const head = document.head
-  const set = (sel, attrs) => {
-    let el = head.querySelector(sel)
-    if (!el) {
-      el = document.createElement(sel.startsWith('meta') ? 'meta' : 'link')
-      head.appendChild(el)
-    }
-    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v))
-  }
-
-  if (item) {
-    const url = kind === 'guide' ? '/' + item.slug : kind === 'state' ? '/refinance/' + item.id : item.path
-    document.title = item.title
-    set('meta[name="description"]', { name: 'description', content: item.description })
-    set('link[rel="canonical"]', { rel: 'canonical', href: SITE.domain + url })
-    set('meta[property="og:title"]', { property: 'og:title', content: item.title })
-    set('meta[property="og:description"]', { property: 'og:description', content: item.description })
-    if (item.keywords) {
-      set('meta[name="keywords"]', { name: 'keywords', content: item.keywords.join(', ') })
-    }
-  } else {
-    document.title = `Free Online Tools — Calculators, Generators & Converters | ${SITE.name}`
-  }
-}
-
-let _injectFaq = null
-export function injectFaqSchema(faq) {
-  const head = document.head
-  if (_injectFaq) head.removeChild(_injectFaq)
-  if (!faq || !faq.length) return
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a }
-    }))
-  }
-  const s = document.createElement('script')
-  s.type = 'application/ld+json'
-  s.textContent = JSON.stringify(schema)
-  head.appendChild(s)
-  _injectFaq = s
-}
+export const pages = [
+  { path: '/', title: 'Free Online Tools — Calculators, Generators & Converters | UToolkit', description: SITE.tagline },
+  ...tools.map(t => ({ ...t, path: '/tool/' + t.id, tool:t })),
+  ...guides.map(g => ({ ...g, path: '/guide/' + g.slug, guide:g })),
+  ...states.map(state => ({
+    path: '/refinance/' + state.id, state,
+    title: state.name + ' Mortgage Refinance Calculator | UToolkit',
+    description: 'Compare payments and estimate break-even time for a mortgage refinance in '+state.name+'. Use your own loan terms and local cost estimates.',
+    keywords: [state.name+' mortgage refinance',state.name+' refinance calculator']
+  })),
+  ...Object.entries(info).map(([name,[title,description]]) => ({
+    path:'/'+name, name, title:title+' | UToolkit', description
+  }))
+]
+export const routes = new Map(pages.map(page=>[page.path,page]))
+if (routes.size !== pages.length) throw Error('Duplicate page path')
