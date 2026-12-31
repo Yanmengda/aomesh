@@ -22,7 +22,7 @@ defineProps({
 
     <section class="container">
       <div class="tool-grid">
-        <a v-for="t in tools" :key="t.id" :href="'#/tool/' + t.id" class="tool-card">
+        <a v-for="t in tools" :key="t.id" :href="'/tool/' + t.id" class="tool-card">
           <span class="icon">{{ t.icon }}</span>
           <h3>{{ t.name }}</h3>
           <p>{{ t.headline }}</p>
@@ -35,7 +35,7 @@ defineProps({
       <h2>Popular guides</h2>
       <ul>
         <li v-for="g in guides" :key="g.id">
-          <a :href="'#/guide/' + g.slug">{{ g.h1 }}</a>
+          <a :href="'/guide/' + g.slug">{{ g.h1 }}</a>
         </li>
       </ul>
     </section>
@@ -44,7 +44,7 @@ defineProps({
       <h2>Refinance by state</h2>
       <ul>
         <li v-for="s in states" :key="s.id">
-          <a :href="'#/refinance/' + s.id">Refinance a mortgage in {{ s.name }}</a>
+          <a :href="'/refinance/' + s.id">Refinance a mortgage in {{ s.name }}</a>
         </li>
       </ul>
     </section>
