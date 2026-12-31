@@ -21,7 +21,7 @@ const b = ref(200)
       </div>
     </div>
 
-    <div class="result-box">
+    <div v-if="Number.isFinite(pct) && Number.isFinite(base)" class="result-box">
       <div>{{ pct }}% of {{ base }} =</div>
       <div class="big">{{ ((parseNum(pct) / 100) * parseNum(base)).toFixed(2) }}</div>
     </div>
@@ -39,7 +39,7 @@ const b = ref(200)
       </div>
     </div>
 
-    <div class="result-box">
+    <div v-if="Number.isFinite(a) && Number.isFinite(b)" class="result-box">
       <table>
         <tr>
           <td>{{ a }} is what % of {{ b }}?</td>
@@ -50,6 +50,7 @@ const b = ref(200)
           <td>{{ a ? (((parseNum(b) - parseNum(a)) / Math.abs(parseNum(a))) * 100).toFixed(2) + '%' : '—' }}</td>
         </tr>
       </table>
+      <p v-if="a === 0 || b === 0">A dash means the calculation would divide by zero.</p>
     </div>
   </div>
 </template>

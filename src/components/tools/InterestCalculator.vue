@@ -16,19 +16,23 @@ const result = computed(() => {
   const t = parseNum(years.value)
   const n = freqMap[frequency.value]
   const c = parseNum(contribution.value)
-  if (P <= 0 || t <= 0 || n <= 0) return null
-
-  // 复利 + 定期追加
-  const rn = r / n
-  const periods = n * t
-  let future = P
-  if (c > 0) {
-    future = P * Math.pow(1 + rn, periods) + c * ((Math.pow(1 + rn, periods) - 1) / rn)
+  if (![principal.value, rate.value, years.value, c].every(Number.isFinite) ||
+      P < 0 || c < 0 || r < 0 || t <= 0 || !Number.isInteger(t * 12)) return null
+  const months = t * 12
+  const contributions = months * c
+  // Deposits occur at month end regardless of the compounding interval.
+  let interest
+  if (frequency.value === 'simple') {
+    interest = P * r * t + c * r * months * (months - 1) / 24
   } else {
-    future = P * Math.pow(1 + rn, periods)
+    const logMonth = n * Math.log1p(r / n) / 12
+    const growth = Math.expm1(logMonth * months)
+    const deposits = logMonth === 0 ? contributions : c * growth / Math.expm1(logMonth)
+    interest = Math.max(0, P * growth + deposits - contributions)
   }
-  const interest = future - P - (c > 0 ? c * periods : 0)
-  return { future, interest, contributions: c > 0 ? c * periods : 0 }
+  const future = P + contributions + interest
+  if (!Number.isFinite(future)) return null
+  return { future, interest, contributions }
 })
 </script>
 
@@ -52,6 +56,7 @@ const result = computed(() => {
       <div class="field">
         <label>Compounding frequency</label>
         <select v-model="frequency">
+          <option value="simple">Simple interest (no compounding)</option>
           <option value="daily">Daily</option>
           <option value="weekly">Weekly</option>
           <option value="monthly">Monthly</option>
@@ -65,11 +70,13 @@ const result = computed(() => {
       <input v-model.number="contribution" type="number" min="0" step="10" />
     </div>
 
+    <p>Deposits arrive at month end. Compound projections use the equivalent monthly rate. Simple interest accrues only on deposited principal.</p>
+    <p v-if="!result" role="status">Use nonnegative amounts and rates, and a positive term in whole months expressed in years.</p>
     <div v-if="result" class="result-box">
       <div>Future value</div>
       <div class="big">{{ currency(result.future) }}</div>
       <table>
-        <tr><td>Total contributions</td><td>{{ currency(result.contributions) }}</td></tr>
+        <tr><td>Additional deposits</td><td>{{ currency(result.contributions) }}</td></tr>
         <tr><td>Total interest earned</td><td>{{ currency(result.interest) }}</td></tr>
       </table>
     </div>

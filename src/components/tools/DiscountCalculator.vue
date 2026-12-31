@@ -9,13 +9,18 @@ const type = ref('percent')
 const result = computed(() => {
   const p = parseNum(price.value)
   const d = parseNum(discount.value)
+  if (![price.value,discount.value].every(Number.isFinite) || p < 0 || d < 0) return null
   let discountAmount, finalPrice
 
   if (type.value === 'percent') {
     discountAmount = p * (d / 100)
+  } else if (type.value === 'sale') {
+    if (d > p) return null
+    discountAmount = p - d
   } else {
     discountAmount = d
   }
+  discountAmount = Math.min(p, discountAmount)
   finalPrice = Math.max(0, p - discountAmount)
   const percent = p > 0 ? (discountAmount / p) * 100 : 0
   return { discountAmount, finalPrice, savings: discountAmount, percent }
@@ -34,14 +39,17 @@ const result = computed(() => {
         <select v-model="type">
           <option value="percent">Percent off (%)</option>
           <option value="fixed">Fixed amount ($)</option>
+          <option value="sale">Known sale price ($)</option>
         </select>
       </div>
     </div>
     <div class="field">
-      <label>{{ type === 'percent' ? 'Discount (%)' : 'Discount ($)' }}</label>
+      <label>{{ type === 'percent' ? 'Discount (%)' : type === 'sale' ? 'Sale price ($)' : 'Discount ($)' }}</label>
       <input v-model.number="discount" type="number" min="0" step="0.01" />
     </div>
 
+    <p v-if="result && (type === 'percent' ? discount > 100 : discount > price)">Savings are capped at the original price.</p>
+    <p v-if="!result" role="status">Use nonnegative values. Sale price cannot exceed original price.</p>
     <div v-if="result" class="result-box">
       <div>Final price</div>
       <div class="big">{{ currency(result.finalPrice) }}</div>

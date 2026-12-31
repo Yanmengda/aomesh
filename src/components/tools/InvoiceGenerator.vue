@@ -4,7 +4,7 @@ import { currency, parseNum } from '../../utils.js'
 
 const business = ref({ name: 'Acme Studio', email: 'hello@acmestudio.com', phone: '+1 (555) 000-0000', address: '123 Main St, New York, NY' })
 const client = ref({ name: 'Client Name', email: 'client@example.com', address: '456 Oak Ave, Boston, MA' })
-const invoice = ref({ number: 'INV-2026-001', date: new Date().toISOString().slice(0, 10), due: '', taxRate: 0, notes: 'Thank you for your business!' })
+const invoice = ref({ number: 'INV-2026-001', date: new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0, 10), due: '', taxRate: 0, notes: 'Thank you for your business!' })
 const items = ref([{ desc: 'Web design', qty: 1, price: 500 }, { desc: 'Development', qty: 3, price: 150 }])
 
 function addItem() {
@@ -14,11 +14,18 @@ function removeItem(i) {
   items.value.splice(i, 1)
 }
 
+// Round each item before summing. Express tax and totals in integer cents.
+const cents = amount => Math.round((amount + Number.EPSILON * Math.abs(amount)) * 100)
+const lineCents = item => cents(item.qty * item.price)
 const totals = computed(() => {
-  const subtotal = items.value.reduce((s, it) => s + parseNum(it.qty) * parseNum(it.price), 0)
-  const taxRate = parseNum(invoice.value.taxRate) / 100
-  const tax = subtotal * taxRate
-  return { subtotal, tax, total: subtotal + tax }
+  const rate = invoice.value.taxRate
+  if (!Number.isFinite(rate) || rate < 0 || rate > 100 ||
+      items.value.some(it => !Number.isFinite(it.qty) || it.qty <= 0 ||
+        !Number.isFinite(it.price) || it.price < 0 || cents(it.price) / 100 !== it.price)) return null
+  const sub = items.value.reduce((sum,it) => sum + lineCents(it),0)
+  const tax = cents(sub * rate / 10000)
+  if (!Number.isSafeInteger(sub + tax)) return null
+  return {subtotal:sub/100,tax:tax/100,total:(sub+tax)/100}
 })
 
 async function download() {
@@ -27,6 +34,7 @@ async function download() {
     import('jspdf'),
     import('jspdf-autotable')
   ])
+  if (!totals.value) return
   const doc = new jsPDF()
   const b = business.value
   const c = client.value
@@ -54,12 +62,13 @@ async function download() {
   autoTable(doc, {
     startY: 80,
     head: [['Description', 'Qty', 'Unit Price', 'Amount']],
-    body: items.value.map((it) => [it.desc, it.qty, currency(parseNum(it.price)), currency(parseNum(it.qty) * parseNum(it.price))]),
+    body: items.value.map((it) => [it.desc, it.qty, currency(parseNum(it.price)), currency(lineCents(it)/100)]),
     theme: 'striped',
     headStyles: { fillColor: [37, 99, 235] }
   })
 
   let y = doc.lastAutoTable.finalY + 10
+  if (y > 255) { doc.addPage(); y = 20 }
   doc.text(`Subtotal: ${currency(t.subtotal)}`, 150, y, { align: 'right' })
   y += 6
   if (t.tax > 0) { doc.text(`Tax (${inv.taxRate}%): ${currency(t.tax)}`, 150, y, { align: 'right' }); y += 6 }
@@ -70,7 +79,11 @@ async function download() {
   if (inv.notes) {
     doc.setFontSize(9)
     doc.setTextColor(100, 100, 100)
-    doc.text(inv.notes, 14, doc.lastAutoTable.finalY + 30)
+    for (const line of doc.splitTextToSize(inv.notes, 175)) {
+      y += 6
+      if (y > 280) { doc.addPage(); y = 20 }
+      doc.text(line, 14, y)
+    }
   }
 
   doc.save(`${inv.number || 'invoice'}.pdf`)
@@ -109,7 +122,7 @@ async function download() {
     <h3>Line items</h3>
     <div v-for="(it, i) in items" :key="i" class="field-row" style="margin-bottom:8px">
       <div class="field" style="grid-column: span 2"><label>Description</label><input v-model="it.desc" /></div>
-      <div class="field"><label>Qty</label><input type="number" min="0" v-model.number="it.qty" /></div>
+      <div class="field"><label>Qty</label><input type="number" min="0" step="any" v-model.number="it.qty" /></div>
       <div class="field"><label>Unit price ($)</label><input type="number" min="0" step="0.01" v-model.number="it.price" /></div>
     </div>
     <div style="display:flex;gap:10px;margin:10px 0 16px">
@@ -119,7 +132,8 @@ async function download() {
 
     <div class="field"><label>Notes</label><textarea rows="2" v-model="invoice.notes"></textarea></div>
 
-    <div class="result-box">
+    <p v-if="!totals" role="status">Check the tax rate (0–100%), positive quantities and nonnegative unit prices with up to two decimals.</p>
+    <div v-if="totals" class="result-box">
       <table>
         <tr><td>Subtotal</td><td>{{ currency(totals.subtotal) }}</td></tr>
         <tr><td>Tax ({{ invoice.taxRate }}%)</td><td>{{ currency(totals.tax) }}</td></tr>
@@ -127,6 +141,6 @@ async function download() {
       </table>
     </div>
 
-    <button class="btn" style="margin-top:16px" @click="download">Download PDF Invoice</button>
+    <button class="btn" style="margin-top:16px" :disabled="!totals" @click="download">Download PDF Invoice</button>
   </div>
 </template>

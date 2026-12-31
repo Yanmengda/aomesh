@@ -11,11 +11,12 @@ const result = computed(() => {
   const P = parseNum(amount.value)
   const r = parseNum(rate.value) / 100 / 12
   const n = parseNum(years.value) * 12
-  if (P <= 0 || r <= 0 || n <= 0) return null
+  if (![amount.value,rate.value,years.value].every(Number.isFinite) || P <= 0 || r < 0 || n < 1 || n > 600 || !Number.isInteger(n)) return null
 
-  const monthly = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)
+  const monthly = r === 0 ? P / n : P * r / -Math.expm1(-n * Math.log1p(r))
   const total = monthly * n
-  const interest = total - P
+  if (!Number.isFinite(total)) return null
+  const interest = r === 0 ? 0 : Math.max(0, total - P)
   return { monthly, total, interest, payments: n, P, r }
 })
 
@@ -30,8 +31,8 @@ const schedule = computed(() => {
     const interestPortion = balance * r
     const principalPortion = monthly - interestPortion
     balance -= principalPortion
-    if (balance < 0) balance = 0
-    if (i <= 12 || yearMarks.has(i)) {
+    if (balance < 0 || i === payments) balance = 0
+    if (i <= 12 || yearMarks.has(i) || i === payments) {
       rows.push({ n: i, payment: monthly, principal: principalPortion, interest: interestPortion, balance })
     }
   }
@@ -53,9 +54,10 @@ const schedule = computed(() => {
     </div>
     <div class="field">
       <label>Loan term (years)</label>
-      <input v-model.number="years" type="number" min="1" max="50" step="1" />
+      <input v-model.number="years" type="number" min="0" max="50" step="any" />
     </div>
 
+    <p v-if="!result" role="status">Enter a positive amount, a nonnegative rate and a term of 1–600 whole months expressed in years.</p>
     <div v-if="result" class="result-box">
       <div>Monthly payment</div>
       <div class="big">{{ currency(result.monthly) }}</div>
@@ -67,7 +69,7 @@ const schedule = computed(() => {
     </div>
 
     <button class="btn secondary" style="margin-top:12px" @click="showSchedule = !showSchedule">
-      {{ showSchedule ? 'Hide' : 'Show' }} amortization schedule
+      {{ showSchedule ? 'Hide' : 'Show' }} amortization highlights
     </button>
 
     <div v-if="showSchedule && schedule.length" class="result-box" style="overflow-x:auto">

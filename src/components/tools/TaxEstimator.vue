@@ -12,21 +12,21 @@ const filingStatus = ref('single')
 
 const brackets = {
   single: [
-    { up: 11925, rate: 0.10 },
-    { up: 48475, rate: 0.12 },
-    { up: 103350, rate: 0.22 },
-    { up: 197300, rate: 0.24 },
-    { up: 250525, rate: 0.32 },
-    { up: 626350, rate: 0.35 },
+    { up: 12400, rate: 0.10 },
+    { up: 50400, rate: 0.12 },
+    { up: 105700, rate: 0.22 },
+    { up: 201775, rate: 0.24 },
+    { up: 256225, rate: 0.32 },
+    { up: 640600, rate: 0.35 },
     { up: Infinity, rate: 0.37 }
   ],
   married: [
-    { up: 23850, rate: 0.10 },
-    { up: 96950, rate: 0.12 },
-    { up: 206700, rate: 0.22 },
-    { up: 394600, rate: 0.24 },
-    { up: 501050, rate: 0.32 },
-    { up: 751600, rate: 0.35 },
+    { up: 24800, rate: 0.10 },
+    { up: 100800, rate: 0.12 },
+    { up: 211400, rate: 0.22 },
+    { up: 403550, rate: 0.24 },
+    { up: 512450, rate: 0.32 },
+    { up: 768700, rate: 0.35 },
     { up: Infinity, rate: 0.37 }
   ]
 }
@@ -34,6 +34,7 @@ const brackets = {
 const salesResult = computed(() => {
   const p = parseNum(price.value)
   const r = parseNum(rate.value) / 100
+  if (![price.value, rate.value].every(Number.isFinite) || p < 0 || r < 0) return null
   if (mode.value === 'add') {
     const tax = p * r
     return { tax, total: p + tax }
@@ -47,9 +48,10 @@ const salesResult = computed(() => {
 })
 
 const incomeResult = computed(() => {
+  if (!Number.isFinite(income.value) || income.value < 0) return null
   const inc = parseNum(income.value)
   const bs = brackets[filingStatus.value]
-  const standardDeduction = filingStatus.value === 'single' ? 14600 : 29200
+  const standardDeduction = filingStatus.value === 'single' ? 16100 : 32200
   let taxable = Math.max(0, inc - standardDeduction)
   let tax = 0
   let prev = 0
@@ -100,7 +102,7 @@ const incomeResult = computed(() => {
     <template v-else>
       <div class="field-row">
         <div class="field">
-          <label>Annual income ($)</label>
+          <label>Ordinary income before the standard deduction ($)</label>
           <input v-model.number="income" type="number" min="0" step="1000" />
         </div>
         <div class="field">
@@ -111,7 +113,7 @@ const incomeResult = computed(() => {
           </select>
         </div>
       </div>
-      <div class="result-box">
+      <div v-if="incomeResult" class="result-box">
         <div>Estimated federal tax</div>
         <div class="big">{{ currency(incomeResult.tax) }}</div>
         <table>
@@ -120,9 +122,10 @@ const incomeResult = computed(() => {
           <tr><td>Effective tax rate</td><td>{{ incomeResult.effective.toFixed(1) }}%</td></tr>
         </table>
         <p style="font-size:0.8rem;color:var(--c-text-muted);margin-top:8px">
-          Rough estimate using 2026 federal brackets and standard deduction. Excludes state tax, credits and other adjustments.
+          Tax year 2026 · <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers">IRS brackets and standard deductions</a>. Based on ordinary income only. Excludes credits, extra deductions, capital gains rates, AMT, state and payroll taxes. This estimate may differ from filing tables.
         </p>
       </div>
     </template>
+    <p v-if="mode === 'income' ? !incomeResult : !salesResult" role="status">Enter nonnegative numbers in all fields.</p>
   </div>
 </template>

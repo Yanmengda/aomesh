@@ -1,13 +1,20 @@
 <script setup>
-import { ref, onMounted, nextTick } from 'vue'
+import { watch, ref, onMounted, nextTick } from 'vue'
 
 const text = ref('https://example.com')
 const size = ref(300)
 const canvasRef = ref(null)
 const err = ref('')
 
+const ready = ref(false)
+watch([text,size],()=>{ready.value=false;err.value=''})
 async function generate() {
+  ready.value = false
   err.value = ''
+  if(!text.value.trim() || !Number.isInteger(size.value) || size.value < 100 || size.value > 1000) {
+    err.value = 'Enter text and a size from 100 to 1000 pixels.'
+    return
+  }
   try {
     await nextTick()
     if (!canvasRef.value) return
@@ -15,10 +22,11 @@ async function generate() {
     const { default: QRCode } = await import('qrcode')
     await QRCode.toCanvas(canvasRef.value, text.value, {
       width: size.value,
-      margin: 2,
+      margin: 4,
       errorCorrectionLevel: 'M',
       color: { dark: '#000000', light: '#ffffff' }
     })
+    ready.value = true
   } catch (e) {
     err.value = 'Unable to generate QR code: ' + e.message
   }
@@ -27,7 +35,7 @@ async function generate() {
 async function download(fmt) {
   try {
     const canvas = canvasRef.value
-    if (!canvas) return
+    if (!canvas || !ready.value) return
     const { default: QRCode } = await import('qrcode')
     if (fmt === 'png') {
       const a = document.createElement('a')
@@ -35,15 +43,15 @@ async function download(fmt) {
       a.download = 'qr-code.png'
       a.click()
     } else {
-      QRCode.toString(text.value, { type: 'svg', width: size.value, margin: 2 }, (err2, svg) => {
-        if (err2) return
+      QRCode.toString(text.value, { type: 'svg', width: size.value, margin: 4 }, (err2, svg) => {
+        if (err2) { err.value = 'SVG export failed'; return }
         const blob = new Blob([svg], { type: 'image/svg+xml' })
         const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
         a.download = 'qr-code.svg'
         a.click()
-        URL.revokeObjectURL(url)
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
       })
     }
   } catch (e) {
@@ -66,9 +74,9 @@ onMounted(generate)
     </div>
     <button class="btn" @click="generate">Generate QR Code</button>
     <p v-if="err" style="color:var(--c-accent-red)">{{ err }}</p>
-    <div style="margin-top:20px; text-align:center">
-      <canvas ref="canvasRef"></canvas>
-      <div style="margin-top:16px; display:flex; gap:10px; justify-content:center">
+    <div v-show="ready" style="margin-top:20px; text-align:center">
+      <canvas ref="canvasRef" style="max-width:100%;height:auto"></canvas>
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center">
         <button class="btn secondary" @click="download('png')">Download PNG</button>
         <button class="btn secondary" @click="download('svg')">Download SVG</button>
       </div>

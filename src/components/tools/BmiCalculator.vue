@@ -19,10 +19,11 @@ const result = computed(() => {
   } else {
     const totalIn = parseNum(heightFt.value) * 12 + parseNum(heightIn.value)
     const lb = parseNum(weightLb.value)
-    if (totalIn <= 0 || lb <= 0) return null
+    if (![heightFt.value,heightIn.value,weightLb.value].every(Number.isFinite) || heightFt.value < 0 || heightIn.value < 0 || heightIn.value >= 12 || totalIn <= 0 || lb <= 0) return null
     bmi = (703 * lb) / (totalIn * totalIn)
   }
 
+  if (!Number.isFinite(bmi)) return null
   let category, color
   if (bmi < 18.5) { category = 'Underweight'; color = '#0284c7' }
   else if (bmi < 25) { category = 'Healthy weight'; color = '#16a34a' }
@@ -72,6 +73,8 @@ const result = computed(() => {
       </div>
     </template>
 
+    <p>For adults age 20 and older. BMI is a screening measure, not a diagnosis. <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">CDC categories</a> use the unrounded value.</p>
+    <p v-if="!result" role="status">Enter a positive height and weight. Inches must be between 0 and 12, excluding 12.</p>
     <div v-if="result" class="result-box" :style="{ borderColor: result.color }">
       <div>Your BMI</div>
       <div class="big" :style="{ color: result.color }">{{ result.bmi }}</div>

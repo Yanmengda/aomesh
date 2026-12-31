@@ -22,18 +22,21 @@ const result = computed(() => {
   } else {
     const b = new Date(baseDate.value)
     if (isNaN(b)) return null
-    const n = parseFloat(addDays.value) || 0
+    const n = addDays.value
+    if (!Number.isSafeInteger(n)) return null
     const unit = addUnit.value
     const d = new Date(b)
-    const map = { days: 'Date', weeks: 'Date', months: 'Month', years: 'FullYear' }
-    // 精确加减
-    if (unit === 'days') d.setDate(d.getDate() + n)
-    else if (unit === 'weeks') d.setDate(d.getDate() + n * 7)
-    else if (unit === 'months') d.setMonth(d.getMonth() + n)
-    else if (unit === 'years') d.setFullYear(d.getFullYear() + n)
+    if (unit === 'days' || unit === 'weeks') {
+      d.setUTCDate(d.getUTCDate() + n * (unit === 'weeks' ? 7 : 1))
+    } else {
+      const month = b.getUTCMonth() + n * (unit === 'years' ? 12 : 1)
+      d.setUTCMonth(month + 1, 0)
+      d.setUTCDate(Math.min(b.getUTCDate(), d.getUTCDate()))
+    }
+    if (!Number.isFinite(+d) || d.getUTCFullYear() < 1 || d.getUTCFullYear() > 9999) return null
     return {
       label: 'Result date',
-      value: d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+      value: d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
       detail: `Adding ${n} ${unit}`
     }
   }
@@ -85,6 +88,8 @@ const result = computed(() => {
       </div>
     </template>
 
+    <p v-if="mode === 'add'">Use whole numbers. If the target month is shorter, the date moves to its last day.</p>
+    <p v-if="!result" role="status">Check dates and use whole units within years 1–9999.</p>
     <div v-if="result" class="result-box">
       <div>{{ result.label }}</div>
       <div class="big" style="font-size:1.5rem">{{ result.value }}</div>
