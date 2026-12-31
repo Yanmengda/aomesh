@@ -33,14 +33,13 @@ function startAnalytics() {
   function gtag(){ window.dataLayer.push(arguments) }
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
   const fields = {page_location:'https://aomesh.com'+page.path, page_referrer:referrer, page_title:page.title}
-  gtag('set', fields)
+  gtag('set', {...fields,allow_google_signals:false,allow_ad_personalization_signals:false})
   gtag('js',new Date())
   gtag('config',measure,{
-    ...fields, send_page_view:false,
+    ...fields,
     allow_google_signals:false,allow_ad_personalization_signals:false,
     cookie_expires:15552000,cookie_update:false
   })
-  gtag('event','page_view',{...fields,send_to:measure})
   const script = document.createElement('script')
   script.async = true
   script.referrerPolicy = 'no-referrer'
