@@ -44,8 +44,10 @@ const content = computed(() => {
         title: 'About UToolkit',
         body: [
           ['Our mission', 'UToolkit builds fast, free, privacy-first online tools. Every calculator and generator runs 100% in your browser — no signup, no uploading calculator inputs.'],
-          ['Why we built it', 'Most online tools are slow, cluttered with ads, or require you to create an account and upload sensitive data. We believe useful tools should be instant, clean and private by default.'],
-          ['How it works', 'Because everything runs client-side, your data never leaves your device. This makes our tools faster and more private than server-based alternatives.']
+          ['Why we built it', 'We built UToolkit so you can compare loan payments, prepare a PDF invoice or generate a QR code without opening an account.'],
+          ['Checking results', 'Compare the assumptions in each example with your own situation. County loan limits use FHFA tables for the indicated acquisition year. The federal tax estimate uses a simplified model and omits credits.'],
+          ['Corrections', 'If a result looks wrong, send us the page address, fictional test inputs and the expected result. For a data correction, include a link to the original source.'],
+          ['How it works', 'Your browser processes the values you enter. Hosting and optional visit measurement are described in our Privacy Policy. Declining analytics leaves every calculator available.']
         ]
       }
   }

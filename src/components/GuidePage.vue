@@ -1,4 +1,5 @@
 <script setup>
+import RelatedLinks from './RelatedLinks.vue'
 import { computed, defineAsyncComponent } from 'vue'
 import { getToolById } from '../data/tools.js'
 import AdSlot from './AdSlot.vue'
@@ -50,5 +51,6 @@ const activeComponent = computed(() => {
         <p>{{ f.a }}</p>
       </details>
     </section>
+    <RelatedLinks :tool-id="guide.toolId" :current-guide="guide.slug" />
   </div>
 </template>

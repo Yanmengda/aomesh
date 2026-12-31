@@ -1,4 +1,5 @@
 <script setup>
+import RelatedLinks from './RelatedLinks.vue'
 import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import limits from './countyLimits.js'
 import AdSlot from './AdSlot.vue'
@@ -107,6 +108,7 @@ watch(() => props.state.id, () => {
     </article>
     <LoanCalculator />
     <AdSlot />
+    <RelatedLinks tool-id="loan-calculator" state-page />
   </div>
 </template>
 
