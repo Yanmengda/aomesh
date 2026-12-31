@@ -27,7 +27,7 @@ const activeComponent = computed(() => {
 <template>
   <div class="container tool-page">
     <nav class="breadcrumb">
-      <a href="#/">Home</a> &rsaquo; {{ tool.category }} &rsaquo; {{ tool.name }}
+      <a href="/">Home</a> &rsaquo; {{ tool.category }} &rsaquo; {{ tool.name }}
     </nav>
 
     <h1>{{ tool.headline }}</h1>

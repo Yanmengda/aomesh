@@ -1,19 +1,25 @@
 <script setup>
-// AdSense 广告位预埋组件。
-// 过审前不渲染任何空框，页面保持干净；过审后在下方 ADSENSE_CLIENT_ID 填入
-// 「ca-pub-xxxxxxxx」即可一键全站开启广告。
-const ADSENSE_CLIENT_ID = '' // e.g. 'ca-pub-1234567890123456'
+import {ref,onMounted} from 'vue'
+const client = import.meta.env.VITE_ADSENSE_CLIENT
+const slot = import.meta.env.VITE_ADSENSE_SLOT
+const enabled = /^ca-pub-\d{16}$/.test(client) && /^\d{10}$/.test(slot)
+const unit = ref(null)
+onMounted(()=>{
+  if (!enabled || !unit.value) return
+  if (!document.getElementById('adsense-js')) {
+    const script=document.createElement('script')
+    script.id='adsense-js'
+    script.async=true
+    script.crossOrigin='anonymous'
+    script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+client
+    document.head.appendChild(script)
+  }
+  ;(window.adsbygoogle=window.adsbygoogle||[]).push({})
+})
 </script>
-
 <template>
-  <div v-if="ADSENSE_CLIENT_ID" class="ad-slot">
-    <ins
-      class="adsbygoogle"
-      style="display: block"
-      data-ad-client="ADSENSE_CLIENT_ID"
-      data-ad-slot=""
-      data-ad-format="auto"
-      data-full-width-responsive="true"
-    />
+  <div v-if="enabled" class="ad-slot">
+    <ins ref="unit" class="adsbygoogle" style="display:block" :data-ad-client="client"
+      :data-ad-slot="slot" data-ad-format="auto" data-full-width-responsive="true" />
   </div>
 </template>
