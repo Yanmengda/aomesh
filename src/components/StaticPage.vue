@@ -12,7 +12,8 @@ const content = computed(() => {
           ['Our approach to privacy', 'UToolkit is designed to be private by default. All tools on this site run entirely in your web browser. The data you enter — numbers, text or files — is processed locally on your device and is never uploaded to or stored on our servers.'],
           ['What we do not collect', 'We do not require an account or signup to use any tool. We do not collect, store or process the values you enter into our calculators or generators.'],
           ['Hosting and retention', 'Cloudflare delivers this site and may process IP addresses, requested URLs and technical logs for security and delivery. Do not put financial or personal information in a URL or public issue. Calculator entries are not saved by this site. Downloaded files remain on your device until you delete them.'],
-          ['Advertising and analytics', 'This release does not enable Google Analytics or advertising. If Google AdSense is activated, Google and partners may use cookies, including DoubleClick cookies, to deliver or measure ads. You can manage cookies in your browser and ad preferences at myadcenter.google.com.'],
+          ['Optional Google Analytics', 'We load Google Analytics 4 only after you choose Allow analytics. Google receives technical information such as your IP address, browser and device information, a cookie identifier, the page you visit, the referring site and engagement signals. We use this to understand traffic and improve the site. We send the canonical page address without query strings and do not track form entries. We do not enable advertising or Google signals.'],
+          ['Your choice', 'All tools work if you decline. We remember your choice locally for up to 180 days. Analytics cookies are set for up to 180 days. Use Cookie settings in the footer to change your choice or withdraw consent. Declining stops future measurement and clears this site’s GA cookies. We honor Global Privacy Control.'],
           ['Links and correspondence', 'External services such as GitHub have their own policies. Messages to hello@aomesh.com are forwarded by Cloudflare to our inbox. We use the information you send to handle your request. Public reports may remain visible indefinitely. Please do not submit confidential information or information about children. The site is not directed to children under 13.'],
           ['Privacy choices', 'Depending on your location, you may have rights to access, correct or delete personal information, or object to processing. We do not sell personal information. See Contact for questions. Do not post private details publicly.'],
           ['Last updated', 'December 31, 2026']
@@ -60,6 +61,6 @@ const content = computed(() => {
     </section>
     <p v-if="page === 'contact' || page === 'privacy'">Email <a href="mailto:hello@aomesh.com">hello@aomesh.com</a> for private questions. Please omit sensitive information.</p>
     <p v-if="page === 'contact'"><a href="https://github.com/Yanmengda/aomesh/issues">Open the UToolkit issue tracker</a> (GitHub account required to post)</p>
-    <p v-if="page === 'privacy'"><a href="/contact">Contact UToolkit</a> · <a href="https://myadcenter.google.com/">Google ad settings</a></p>
+    <p v-if="page === 'privacy'"><a href="/contact">Contact UToolkit</a> · <a href="https://myadcenter.google.com/">Google ad settings</a> · <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a></p>
   </div>
 </template>
