@@ -477,7 +477,7 @@ export const guides = [
     sections: [
       {
         h: 'Why contributions change everything',
-        p: 'Compound interest on a single lump sum is powerful, but adding regular monthly contributions dramatically increases the result. A single $5,000 investment at 7% for 30 years grows to about $38,000. Adding $200 a month over the same period grows the total to roughly $260,000 — with over $180,000 of that being growth, not your own contributions.'
+        p: 'At a nominal annual rate of 7% compounded monthly for 30 years, $5,000 grows to about $40,582. Add $200 at each month-end and the projection rises to $284,577. Of that amount, $77,000 is principal and deposits, and about $207,577 is growth before fees and taxes.'
       },
       {
         h: 'The formula',
@@ -499,7 +499,7 @@ export const guides = [
       },
       {
         q: 'What is a realistic long-term return rate?',
-        a: 'The US stock market has historically averaged around 7–10% annually, but past performance isn\u2019t guaranteed. Use a conservative 6–7% for planning.'
+        a: 'Try several rates, including zero. A steady rate is a modeling assumption. Actual returns can vary, and losses are possible.'
       },
       {
         q: 'Is it better to invest monthly or annually?',
@@ -527,7 +527,7 @@ export const guides = [
     sections: [
       {
         h: 'The 4% rule',
-        p: 'A widely used guideline is the 4% rule: in retirement, you can withdraw about 4% of your portfolio in the first year, then adjust for inflation, without running out of money over 30 years. This means to retire on $50,000 a year, you\u2019d need roughly $1.25 million saved (50,000 ÷ 0.04).'
+        p: 'A 4% starting withdrawal makes a $50,000 first-year withdrawal equivalent to a $1.25 million portfolio. This is a planning example. Longevity, inflation and the timing of losses can change how long the balance lasts.'
       },
       {
         h: 'Savings milestones by age',
@@ -727,15 +727,15 @@ export const guides = [
     sections: [
       {
         h: 'Marginal vs effective rate',
-        p: 'The US uses a progressive system, meaning your income is taxed in slices at different rates — you do not pay your top bracket rate on everything. Your marginal rate is the rate on your last dollar; your effective rate is the average across all income, which is always lower.'
+        p: 'US federal ordinary income tax is progressive. Each bracket applies to a slice of taxable income. The marginal rate applies to the next dollar, while an effective rate divides estimated tax by income.'
       },
       {
         h: 'The standard deduction',
-        p: 'Before taxes apply, you subtract a standard deduction from your income. For 2026, the standard deduction is roughly $14,600 for single filers and $29,200 for married couples filing jointly. This amount is taxed at 0%, which is why low incomes can owe little or no federal tax.'
+        p: 'For tax year 2026, the base standard deduction is $16,100 for single filers and $32,200 for married couples filing jointly. This example assumes eligibility for that deduction and ignores additional deductions and credits.'
       },
       {
         h: 'How brackets stack',
-        p: 'For a single filer, the first ~$11,925 of taxable income is taxed at 10%, the next chunk at 12%, then 22%, and so on up to 37%. Because of this stacking, a $75,000 salary results in a much lower effective rate than its top marginal bracket would suggest.'
+        p: 'For a single filer with $75,000 of ordinary income in 2026, subtract $16,100 to get $58,900. Applying 10% to $12,400, 12% to $38,000 and 22% to $8,500 gives an estimated $7,670 before credits. Filing tables may differ slightly.'
       },
       {
         h: 'Estimate your own tax',
@@ -749,11 +749,11 @@ export const guides = [
       },
       {
         q: 'What is the difference between marginal and effective tax rate?',
-        a: 'Marginal is the rate on your last dollar of income; effective is the average rate across all your income. Effective is always lower.'
+        a: 'The marginal rate is the rate on the next taxable dollar. Here the effective rate equals estimated tax divided by income before the standard deduction.'
       },
       {
         q: 'What is the standard deduction for 2026?',
-        a: 'Approximately $14,600 for single filers and $29,200 for married couples filing jointly.'
+        a: 'The 2026 base amounts are $16,100 for single filers and $32,200 for married couples filing jointly.'
       }
     ]
   },
@@ -827,15 +827,15 @@ export const guides = [
     sections: [
       {
         h: 'The priority order',
-        p: 'A simple rule: (1) contribute enough to your 401(k) to get the full employer match — it\u2019s free money and effectively a 100% instant return. (2) Then max out an IRA (Roth or traditional). (3) Then, if you can, go back and max out the 401(k). This order captures every dollar of "free" benefit first.'
+        p: 'Compare the match formula, vesting period, fees and available investments. A plan matching 50% of the first $2,000 of eligible contributions adds $1,000 if all conditions are met. A different plan can pay a different amount.'
       },
       {
         h: 'The key differences',
-        p: 'A 401(k) is employer-sponsored with a high contribution limit (around $23,500 in 2026, plus catch-up for those 50+), and often a match. An IRA is opened by you, has a lower limit (about $7,000), but gives you full control over investments and fees. Both come in traditional (pre-tax) and Roth (post-tax) flavors.'
+        p: 'For 2026 the base employee deferral limit for a typical 401(k) is $24,500. The combined base contribution limit for traditional and Roth IRAs is $7,500, subject to compensation and eligibility rules.'
       },
       {
         h: 'Traditional vs Roth',
-        p: 'Traditional contributions lower your taxable income now and are taxed in retirement. Roth contributions are taxed now but grow and withdraw tax-free. A common heuristic: use Roth if you expect to be in a higher tax bracket later, traditional if you expect a lower one.'
+        p: 'Deductible traditional contributions can reduce current taxable income. Roth contributions use after-tax money, and qualified withdrawals are tax-free. Eligibility and deductibility depend on individual circumstances.'
       },
       {
         h: 'Project your growth',
@@ -845,15 +845,15 @@ export const guides = [
     faq: [
       {
         q: 'Should I max out my 401(k) or IRA first?',
-        a: 'Get your full 401(k) employer match first, then max your IRA, then return to max out the 401(k).'
+        a: 'Check your plan match, vesting schedule, fees, tax treatment and liquidity needs before deciding how to divide contributions.'
       },
       {
         q: 'What is the difference between a Roth and traditional account?',
-        a: 'Traditional is pre-tax now and taxed later; Roth is taxed now but grows and withdraws tax-free.'
+        a: 'Traditional contributions may be deductible. Roth contributions use after-tax money and qualified withdrawals are tax-free.'
       },
       {
         q: 'What are the 2026 contribution limits?',
-        a: 'Roughly $23,500 for a 401(k) and $7,000 for an IRA, with catch-up contributions for those age 50 and older.'
+        a: 'In 2026 the base amounts are $24,500 in employee deferrals for a typical 401(k) and $7,500 across traditional and Roth IRAs combined. Catch-up limits and eligibility vary.'
       }
     ]
   },
