@@ -123,23 +123,23 @@ export const guides = [
       'net profit margin for ecommerce'
     ],
     intro:
-      'If you sell anything — physical products, digital goods or services — knowing your profit margin is essential. It tells you whether each sale actually makes you money. Here are the formulas, the common mistakes, and a free calculator.',
+      'A $100 order can show $60 in gross profit and still leave only $38 after other costs. Use this example to see which expenses belong in each field.',
     sections: [
       {
         h: 'The basic formulas',
-        p: 'Profit margin = (Revenue − Cost) ÷ Revenue × 100. Gross profit = Revenue − Cost of goods sold. Markup = (Revenue − Cost) ÷ Cost × 100. Note that margin and markup are different: a 50% markup is only a 33% margin, and confusing the two is one of the most common pricing mistakes.'
+        p: 'Gross profit is revenue minus the cost of goods sold. Divide gross profit by revenue for gross margin, or by the cost of goods sold for markup. Multiply each ratio by 100 to express it as a percentage.'
       },
       {
         h: 'Gross vs net margin',
-        p: 'Gross margin looks only at direct product costs. Net margin subtracts everything else — fees, shipping, advertising, software subscriptions and taxes. Many sellers are surprised to find a product with a healthy 60% gross margin only yields a 10% net margin after all operating costs are accounted for.'
+        p: 'Enter a cost price of 40 and a sell price of 100. Gross profit is $60. Gross margin is 60% and markup is 150%. Both use the same $60 profit but divide by different amounts.'
       },
       {
-        h: 'What is a good margin?',
-        p: 'For ecommerce, a healthy net margin is typically 10–20%. Physical products in competitive categories like electronics run much thinner, while digital products and software can exceed 80% gross margin. Know your category\u2019s norms before setting prices.'
+        h: 'Account for the cost of each order',
+        p: 'Assume $8 shipping, $4 selling fees and $10 advertising per order. Enter their sum, 22, in Additional costs. The calculator shows $38 and 38% after those costs. Its net figure only includes the expenses you enter.'
       },
       {
-        h: 'Calculate yours now',
-        p: 'Enter your cost price, sell price and any extra costs into the tool below to instantly see gross profit, net profit, margins and markup.'
+        h: 'Check a lower selling price',
+        p: 'Keep the same dollar costs and reduce revenue to $80. Profit after the listed costs falls to $18, or 22.5% of sales. If fees depend on price, recompute them before entering the new total.'
       }
     ],
     faq: [
@@ -153,7 +153,7 @@ export const guides = [
       },
       {
         q: 'What is a good net profit margin for ecommerce?',
-        a: 'A healthy net margin for ecommerce is generally 10–20%, though it varies widely by category.'
+        a: 'There is no universal target. Compare orders using the same cost definitions and check whether total earnings cover overhead, returns and other expenses.'
       }
     ]
   },
@@ -955,6 +955,66 @@ export const guides = [
         q: 'Does height determine your ideal weight?',
         a: 'Height is the main factor in the healthy range, but body composition and frame size also play a role.'
       }
+    ]
+  },
+  {
+    id: 'price-for-target-margin',
+    slug: 'how-to-price-a-product-for-a-target-margin',
+    toolId: 'profit-calculator',
+    title: 'How to Price a Product for a Target Margin After Fees',
+    h1: 'What Price Gives You a 30% Margin After Fees?',
+    description: 'Work backward from a target margin to a selling price. Include a fixed fee and a percentage fee, then test a coupon against your target.',
+    keywords: ['selling price from target margin','pricing after fees'],
+    intro: 'An item costs $24 to make and $4 to pack. A hypothetical platform charges $0.50 per order plus 5% of the selling price. How much should you charge to keep 30 cents of each dollar after these costs?',
+    sections: [
+      { h: 'Separate dollar costs from percentage fees', p: 'The dollar costs total $28.50. From each dollar of revenue, reserve 30 cents for the target profit and 5 cents for the platform. That leaves 65 cents to cover the $28.50. The fee in this example applies only to the selling price.' },
+      { h: 'Divide by the share left for costs', p: 'Price = fixed dollar costs per sale ÷ (1 − fee rate − target margin). Here, $28.50 ÷ 0.65 = $43.84615… . Round up to $43.85. Adding 30% to $28.50 would give $37.05, which uses cost as the base and leaves out the percentage fee.' },
+      { h: 'Check the price in the calculator', p: 'Enter 24 for cost, 43.85 for revenue and 6.69 for additional costs. That last figure includes $4 packing, $0.50 and the 5% fee rounded to $2.19. The result shows $13.16 of profit and a 30.01% margin after the listed costs. Deduct any other expenses before treating this as business net income.' },
+      { h: 'Test a $5 coupon', p: 'At $38.85, recalculate the percentage fee as $1.94. Change additional costs to $6.44. You keep $8.41, or 21.65% of the sale. The coupon costs you $4.75 in profit because the fee also drops by $0.25.' }
+    ],
+    faq: [
+      { q: 'What if the fee rate and target margin add up to 100%?', a: 'Nothing remains to cover positive dollar costs. No finite selling price meets that target under this fee model.' },
+      { q: 'How do I handle a fixed monthly expense?', a: 'For a planning estimate, divide it by expected orders. A $60 monthly subscription adds $2 per order at 30 orders, but $3 at 20 orders. Run both scenarios.' }
+    ]
+  },
+  {
+    id: 'stacked-discounts',
+    slug: 'how-to-calculate-stacked-discounts',
+    toolId: 'discount-calculator',
+    title: 'Stacked Discounts Calculator Guide | 20% Off Then 10% Off',
+    h1: 'How Much Is 20% Off Followed by Another 10% Off?',
+    description: 'Check two successive discounts, recover the effective percentage from the receipt and compare a fixed coupon applied before or after a percentage discount.',
+    keywords: ['stacked discounts','successive percentage discounts'],
+    intro: 'A supplier offers 20% off an $80 order and a second 10% discount at checkout. The invoice shows $57.60 before tax. Here is how to check that total and compare it with a single 30% offer.',
+    sections: [
+      { h: 'Run the discounts in two passes', p: 'Select Percent off and enter 80 and 20. The first discount saves $16 and leaves $64. Replace the original price with 64 and enter 10. The second discount saves $6.40, leaving $57.60.' },
+      { h: 'Check the effective discount in one pass', p: 'Set Original price to 80, choose Known sale price and enter 57.60. The calculator shows $22.40 saved, or 28%. A single 30% discount would leave $56, saving an additional $1.60.' },
+      { h: 'Compare offers without a starting price', p: 'Multiply the fractions you still pay. For 20% off and 10% off, that is 0.80 × 0.90 = 0.72. Subtract from one to get 0.28. A third 5% discount would leave 0.72 × 0.95 = 0.684, or 31.6% off overall.' },
+      { h: 'When the coupon order matters', p: 'Take $10 off $80 first and then apply 20% to $70. You pay $56. Reverse the order and you pay $64 minus $10, or $54. Check the offer terms for exclusions and minimum spending requirements before comparing the totals.' }
+    ],
+    faq: [
+      { q: 'Does the order of two percentage discounts matter?', a: 'If both apply to the same items and there is no intermediate rounding or cap, the order makes no difference. Fixed-dollar coupons can change the outcome.' },
+      { q: 'Why does my receipt differ by a cent?', a: 'A merchant may round each line or each discount separately. Compare the same eligible items before tax and shipping, then check the rounding at each step.' }
+    ]
+  },
+  {
+    id: 'sales-growth',
+    slug: 'how-to-calculate-month-over-month-sales-growth',
+    toolId: 'percentage-calculator',
+    title: 'Month-over-Month Sales Growth Formula and Calculator',
+    h1: 'How to Calculate Month-over-Month Sales Growth',
+    description: 'Calculate a sales increase or decline, handle zero starting revenue and compare daily averages when two months have different lengths.',
+    keywords: ['month over month sales growth','percentage change in revenue'],
+    intro: 'Sales rose from $12,000 in a 30-day month to $13,020 in a 31-day month. Total sales increased by 8.5%, but the daily average rose by 5%. Both figures are useful for different decisions.',
+    sections: [
+      { h: 'Use the earlier month as the base', p: 'Subtract the earlier sales from the later sales, divide by the earlier sales and multiply by 100. Here the difference is $1,020. Divide by $12,000 to get 0.085, or 8.5%. Use the same currency and treatment of refunds in both periods.' },
+      { h: 'Check both directions', p: 'In the second part of the calculator, enter 12000 as Value A and 13020 as Value B. Read the Change row. Swap the numbers to see a 7.83% decline. The dollar change is the same size, but the decline uses a larger starting amount.' },
+      { h: 'Allow for an extra trading day', p: 'The first month averaged $12,000 ÷ 30 = $400 a day. The second averaged $13,020 ÷ 31 = $420. Enter 400 and 420 to verify the 5% daily increase. For a shop closed on weekends, use actual trading days in each month.' },
+      { h: 'Separate a rate change from a sales change', p: 'If the share of visitors who buy rises from 2% to 3%, the gain is one percentage point. Enter 2 and 3 in the Change row to see a relative increase of 50%. To explain revenue growth, also compare visitor count and average order value.' }
+    ],
+    faq: [
+      { q: 'What if the earlier month had zero sales?', a: 'You cannot divide by zero to calculate a growth rate. Report the dollar increase and label it as the first month with sales.' },
+      { q: 'Can I compare this month so far with last month?', a: 'Use matching periods, such as the first 14 days of each month. Note differences in operating days, promotions and holidays.' }
     ]
   }
 ]

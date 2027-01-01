@@ -96,7 +96,7 @@ export const tools = [
       },
       {
         q: 'What is a good profit margin for ecommerce?',
-        a: 'A healthy net margin for ecommerce is typically 10–20%. Gross margin depends heavily on your category — electronics are thin, digital products are high.'
+        a: 'Use your actual costs and sales volume. A margin that covers overhead at 500 orders a month may leave a loss at 100. Include fees and shipping only once.'
       },
       {
         q: 'Do I need an account to use this?',
