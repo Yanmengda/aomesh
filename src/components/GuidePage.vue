@@ -1,4 +1,5 @@
 <script setup>
+import MortgageComparison from './MortgageComparison.vue'
 import RelatedLinks from './RelatedLinks.vue'
 import { computed, defineAsyncComponent } from 'vue'
 import { getToolById } from '../data/tools.js'
@@ -40,7 +41,9 @@ const activeComponent = computed(() => {
       </section>
     </article>
 
-    <component :is="activeComponent" />
+    <MortgageComparison v-if="guide.id === 'mortgage-refinance'" refinance />
+    <MortgageComparison v-else-if="guide.id === 'pay-off-mortgage-early'" />
+    <component v-else :is="activeComponent" />
 
     <AdSlot />
 
