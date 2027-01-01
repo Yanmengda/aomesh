@@ -623,37 +623,37 @@ export const guides = [
       'refinance closing costs vs savings'
     ],
     intro:
-      'Refinancing replaces your existing mortgage with a new one, usually to get a lower interest rate, shorten the term, or cash out equity. But whether it actually saves you money depends on one key number: your break-even point. Here\u2019s how to calculate it.',
+      'A smaller monthly payment can leave you owing more when you sell. Compare the cost of keeping your current mortgage with the cost of replacing it over the same number of months.',
     sections: [
       {
-        h: 'When refinancing makes sense',
-        p: 'Refinancing is usually worthwhile if you can drop your interest rate by roughly 0.5% to 1% or more, plan to stay in the home long enough to recoup the costs, and have enough equity to qualify for a good rate. A lower rate cuts both your monthly payment and the total interest over the loan.'
+        h: 'Start with the same balance',
+        p: 'Compare two fixed-rate quotes using the balance you owe today. Use the months remaining on the old loan, not its original term. A new 30-year term spreads repayment over more months if you have 25 years left.'
       },
       {
-        h: 'The break-even point',
-        p: 'Refinancing isn\u2019t free — closing costs typically run 2–5% of the loan amount. To decide, divide your closing costs by your monthly savings. If closing costs are $6,000 and refinancing saves you $250 a month, your break-even is 24 months. If you\u2019ll stay in the home longer than that, refinancing pays off.'
+        h: 'When do lower payments cover cash fees?',
+        p: 'For a quick cash-flow check, divide fees paid upfront by the monthly payment reduction and round up to a whole payment. This check ignores differences in unpaid principal. It cannot tell you which loan costs less at sale.'
       },
       {
-        h: 'A worked example',
-        p: 'You owe $250,000 at 7% with 25 years left ($1,767/month). You can refinance to 6% for the same paid-off date. The new monthly payment drops to about $1,611 — a $156 monthly saving. With $5,000 in closing costs, your break-even is roughly 32 months. Stay put beyond that and you\u2019re ahead.'
+        h: 'A $250,000 example',
+        p: 'With 25 years left at 7%, monthly principal and interest are $1,766.95. At 6% over the same 25 years, the payment is $1,610.75. The $156.20 reduction covers $5,000 of upfront costs during month 33. After five years, accumulated interest plus fees is about $7,447 lower.'
       },
       {
-        h: 'Compare your numbers',
-        p: 'Use the calculator below to model your new loan amount, rate and term, then compare the monthly payment to your current one to find your own savings and break-even point.'
+        h: 'Try extending the term',
+        p: 'Change the new term from 300 to 360 months. At 6%, the payment falls to $1,498.88, but total interest plus fees rises by about $14,511 compared with keeping the original loan to maturity. The five-year comparison and the full-term comparison answer different questions.'
       }
     ],
     faq: [
       {
         q: 'When should I refinance my mortgage?',
-        a: 'Generally when you can lower your rate by 0.5–1% or more, plan to stay long enough to reach break-even, and have enough equity to qualify.'
+        a: 'Check how long you expect to keep the loan and compare interest and fees over that period. A rate change alone cannot determine whether you save money.'
       },
       {
         q: 'How do I calculate the refinance break-even point?',
-        a: 'Divide total closing costs by your monthly savings. The result is the number of months until refinancing starts saving you money.'
+        a: 'For a cash-flow estimate, divide upfront cash fees by positive monthly payment savings. Round up to a full payment and check that both loans still have payments due that long.'
       },
       {
-        q: 'What are typical refinance closing costs?',
-        a: 'Usually 2–5% of the loan amount, covering appraisal, title, origination and other fees.'
+        q: 'Which costs should I enter?',
+        a: 'Use the net cash fees from your quote, including applicable points and lender fees after credits. Exclude escrow deposits. This example does not model costs added to the new loan balance.'
       }
     ]
   },
@@ -673,29 +673,29 @@ export const guides = [
       'paying mortgage early pros and cons'
     ],
     intro:
-      'Paying off your mortgage early can save tens of thousands in interest, but it isn\u2019t always the best use of your money. Here\u2019s how extra payments work and how to decide what\u2019s right for you.',
+      'Estimate how much sooner you could finish a fixed-rate mortgage by adding a set amount to principal each month. Compare the interest saved with the cash you would give up today.',
     sections: [
       {
         h: 'How extra payments save money',
-        p: 'Because mortgage interest is charged on your remaining balance, any extra payment toward principal reduces the balance faster — which means less interest and a shorter term. One extra payment per year can knock several years off a 30-year mortgage and save a substantial amount in interest.'
+        p: 'Each monthly interest charge depends on the unpaid principal. If the servicer credits an extra payment to principal now, less interest accrues next month. A zero-interest loan can finish sooner without any interest savings.'
       },
       {
         h: 'Common strategies',
-        p: 'The three most common approaches are: (1) one extra full payment per year, (2) biweekly payments (26 half-payments a year equals 13 full payments), and (3) rounding your monthly payment up. All three funnel extra money directly to principal.'
+        p: 'For an example, divide one regular monthly principal-and-interest payment by 12 and enter the result as monthly extra principal. Paying that amount every month differs from making one lump sum at year-end.'
       },
       {
         h: 'The tradeoff',
-        p: 'The flip side: if your mortgage rate is low (say 4% or less), you might earn more by investing the extra money, especially over long horizons where the stock market has historically returned more. A higher mortgage rate (6–7%+) tips the balance toward paying it off.'
+        p: 'Consider whether you need the cash for emergencies, other obligations or higher-rate debt. Check how your servicer applies additional payments and whether your contract includes a prepayment penalty.'
       },
       {
         h: 'Model the savings',
-        p: 'Use the calculator below to find your current payment, then factor in how much extra per month you could add and see the impact on your balance over time.'
+        p: 'Enter the balance, rate and remaining months. Set extra principal to zero for a baseline, then compare a recurring $100 or $200 addition. The calculation stops as soon as the balance reaches zero.'
       }
     ],
     faq: [
       {
-        q: 'How can I pay off my mortgage early?',
-        a: 'Make extra principal payments — one extra payment a year, biweekly payments, or rounding up your monthly payment.'
+        q: 'How can I pay off my mortgage early?', 
+        a: 'Ask your servicer how to make additional principal payments while keeping your scheduled payments current.'
       },
       {
         q: 'Do extra payments go toward principal?',
