@@ -8,6 +8,8 @@ import AdSlot from './AdSlot.vue'
 const props = defineProps({ guide: { type: Object, required: true } })
 
 const componentMap = {
+  'percentage-calculator': () => import('./tools/PercentageCalculator.vue'),
+  'discount-calculator': () => import('./tools/DiscountCalculator.vue'),
   'loan-calculator': () => import('./tools/LoanCalculator.vue'),
   'interest-calculator': () => import('./tools/InterestCalculator.vue'),
   'profit-calculator': () => import('./tools/ProfitCalculator.vue'),
