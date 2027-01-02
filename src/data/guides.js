@@ -7,9 +7,9 @@ export const guides = [
     id: 'calculate-monthly-loan-payment',
     slug: 'how-to-calculate-monthly-loan-payment',
     toolId: 'loan-calculator',
-    title: 'How to Calculate Monthly Loan Payment: Formula & Free Calculator',
+    title: 'How to Calculate Monthly Loan Payments (Formula & Examples)',
     description:
-      'Learn the exact formula to calculate your monthly loan payment for a mortgage, car loan or personal loan. Includes a free instant calculator and worked examples.',
+      'Calculate fixed monthly payments with a free loan calculator. Compare a $20,000 loan over 48 or 60 months, see the first payment split and handle 0% interest.',
     h1: 'How to Calculate Your Monthly Loan Payment',
     keywords: [
       'how to calculate monthly loan payment',
@@ -18,39 +18,33 @@ export const guides = [
       'mortgage payment formula',
       'car loan monthly payment'
     ],
-    intro:
-      'Whether you\'re taking out a mortgage, an auto loan or a personal loan, the single most important number to understand is your monthly payment. This guide shows you the exact formula, walks through a real example, and gives you a free calculator to do the math instantly.',
+    intro: 'To calculate a fixed monthly loan payment, use the amount borrowed, the annual interest rate and the number of payments. For example, borrowing $20,000 at 6% for 60 months costs $386.66 a month in principal and interest. Try the matching Auto example below.',
     sections: [
       {
-        h: 'The monthly payment formula',
-        p: 'Loans use a standard amortization formula. It looks intimidating but only needs three numbers: the loan amount (P), the monthly interest rate (r), and the total number of payments (n). The formula is: M = P × [r(1+r)^n] / [(1+r)^n − 1]. Here r is your annual rate divided by 12, and n is the number of years times 12. Plug those in and you get your exact monthly payment.'
+        h: 'How to calculate a loan payment by hand',
+        p: 'For a fully amortizing fixed-rate loan with equal payments at the end of each month, use M = P × r ÷ [1 − (1 + r)^(−n)]. P is the amount financed after any down payment. Divide the annual percentage number by 1,200 to get the monthly rate r. Use the number of months for n. For 6% over five years, r = 6 ÷ 1,200 = 0.005 and n = 5 × 12 = 60.'
       },
       {
-        h: 'A real example',
-        p: 'Say you borrow $200,000 at 6.5% annual interest for 30 years. The monthly rate is 6.5% ÷ 12 = 0.005417, and the number of payments is 30 × 12 = 360. Feeding these into the formula gives a monthly payment of about $1,264. Over the full term you\u2019d repay roughly $455,000 — meaning about $255,000 of that is interest. That\u2019s why even a small difference in interest rate matters enormously.'
+        h: 'Where the first $386.66 goes',
+        p: 'Substitute the numbers: $20,000 × 0.005 ÷ [1 − (1.005)^(−60)] ≈ $386.66. The first month costs $100 in interest because $20,000 × 0.005 = $100. The remaining $286.66 reduces the debt to about $19,713.34. The next interest charge is about $98.57. Open the amortization highlights to follow the balance month by month.'
       },
       {
-        h: 'What changes your monthly payment',
-        p: 'Three levers control your payment. (1) Loan amount: borrow less and the payment drops in direct proportion. (2) Interest rate: a lower rate cuts both your payment and your total interest. (3) Term: a longer term lowers the monthly payment but sharply increases total interest. This is the classic tradeoff — lower payments now versus paying much more overall.'
+        h: 'Compare 48 and 60 months on the same $20,000 loan',
+        p: 'Choose Auto · 48 months for a payment of $469.70 and total interest of $2,545.63. Choose Auto · 60 months for $386.66 a month and $3,199.36 in interest. The longer term frees up about $83 each month but adds $653.73 in interest. Both examples assume the same 6% rate and no fees.'
       },
       {
-        h: 'Use the calculator below',
-        p: 'Enter your loan amount, rate and term into the tool below to see your exact monthly payment, total interest and total repayment in seconds.'
+        h: 'What if the interest rate is zero?',
+        p: 'Divide the principal by the number of payments. The standard interest formula would divide by zero. Choose 0% · 12 months to check that $1,200 ÷ 12 gives $100 each month and no interest.'
+      },
+      {
+        h: 'How to check a mortgage quote',
+        p: 'Choose Home · 30 years to see $200,000 at 6.5% over 360 payments. Principal and interest come to $1,264.14 per month. The first payment includes about $1,083.33 in interest. Compare this result with the principal and interest line on the quote. Taxes and insurance can make the amount actually due higher.'
       }
     ],
     faq: [
-      {
-        q: 'What formula is used to calculate a monthly loan payment?',
-        a: 'The amortization formula M = P × [r(1+r)^n] / [(1+r)^n − 1], where P is principal, r is the monthly interest rate, and n is the number of monthly payments.'
-      },
-      {
-        q: 'How do I lower my monthly loan payment?',
-        a: 'You can lower it by borrowing less, getting a lower interest rate, or extending the loan term. Note that extending the term increases total interest paid.'
-      },
-      {
-        q: 'Does a lower interest rate really save that much?',
-        a: 'Yes. On a 30-year $200,000 loan, dropping the rate from 6.5% to 6.0% saves roughly $20,000 or more in total interest over the life of the loan.'
-      }
+      { q: 'What is the spreadsheet formula for monthly loan payments?', a: 'For the five-year example, enter =PMT(6%/12,60,-20000) in Excel or Google Sheets. The negative principal makes the payment display as a positive amount.' },
+      { q: 'How do I enter a loan lasting 42 months?', a: 'Select Months and enter 42. That is equivalent to 3.5 years. Changing units converts the existing term.' },
+      { q: 'Why does multiplying my displayed payment by 60 give a different total?', a: 'The calculator keeps the full payment precision until the final result. Multiplying $386.66 by 60 gives $23,199.60. Using the unrounded amount gives $23,199.36. A lender may adjust the last payment for rounding.' }
     ]
   },
   {
